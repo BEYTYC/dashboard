@@ -60,23 +60,11 @@ import {
 
 const COLORS = ['#002147', '#FFD700', '#00E5FF', '#FF4B2B', '#7C4DFF', '#00C853'];
 
+// Main Application Component
 export default function App() {
   const [activeTab, setActiveTab] = useState('general');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [theme, setTheme] = useState('velvet');
-
-  const themes = [
-    { id: 'vibrant', label: 'Vibrant Glass', color: 'bg-naval-blue' },
-    { id: 'mission', label: 'Mission Control', color: 'bg-slate-900' },
-    { id: 'editorial', label: 'Editorial', color: 'bg-stone-100' },
-    { id: 'minimal', label: 'Minimalist', color: 'bg-slate-200' },
-    { id: 'brutalist', label: 'Brutalist', color: 'bg-yellow-400' },
-    { id: 'oceanic', label: 'Oceanic Mist', color: 'bg-teal-500' },
-    { id: 'velvet', label: 'Royal Velvet', color: 'bg-purple-600' },
-    { id: 'desert', label: 'Desert Sand', color: 'bg-orange-400' },
-    { id: 'forest', label: 'Forest Zen', color: 'bg-emerald-600' },
-    { id: 'champagne', label: 'Champagne Noir', color: 'bg-neutral-800' },
-  ];
 
   const isMinimalist = ['oceanic', 'velvet', 'desert', 'forest', 'champagne', 'minimal'].includes(theme);
 
@@ -100,146 +88,67 @@ export default function App() {
       <motion.aside 
         initial={false}
         animate={{ width: isSidebarOpen ? 280 : 80 }}
-        className={`
-          flex flex-col transition-all duration-500 ease-in-out z-20 shadow-2xl relative overflow-hidden
-          ${sidebarVariant === 'naval' ? 'bg-[#002147] text-white border-r border-white/10' : ''}
-          ${sidebarVariant === 'classic' ? 'bg-slate-100 text-slate-600 border-r border-slate-200' : ''}
-          ${sidebarVariant === 'minimal' ? 'bg-white text-slate-900 border-r border-slate-100' : ''}
-          ${sidebarVariant === 'tactical' ? 'bg-black text-white border-r border-blue-900/30' : ''}
-          ${sidebarVariant === 'bento' ? 'bg-slate-50 text-slate-600 p-2' : ''}
-        `}
+        className={`${theme === 'mission' ? 'bg-slate-950' : theme === 'brutalist' ? 'bg-black' : 'bg-slate-100'} text-slate-600 flex flex-col transition-all duration-300 ease-in-out z-20 shadow-2xl border-r ${theme === 'brutalist' ? 'border-black' : 'border-slate-200'}`}
       >
-        {/* Sidebar Background Effects */}
-        {sidebarVariant === 'naval' && (
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 left-0 w-full h-full opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }} />
-            <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-blue-400 rounded-full blur-[100px] opacity-20 animate-pulse" />
-          </div>
-        )}
-        {sidebarVariant === 'tactical' && (
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
-            <div className="absolute top-0 left-0 w-full h-1 bg-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.5)]" />
-          </div>
-        )}
-
-        {/* Logo Section */}
-        <div className={`
-          p-8 flex flex-col items-center gap-6 relative z-10
-          ${sidebarVariant === 'bento' ? 'bg-white rounded-3xl shadow-sm mb-2' : 'border-b'}
-          ${sidebarVariant === 'naval' ? 'border-white/10' : 'border-slate-200'}
-        `}>
-          <div className="relative group cursor-pointer" onClick={() => {
-            const variants = ['naval', 'classic', 'minimal', 'tactical', 'bento'];
-            const nextIndex = (variants.indexOf(sidebarVariant) + 1) % variants.length;
-            setSidebarVariant(variants[nextIndex]);
-          }}>
-            <div className={`absolute inset-0 blur-2xl rounded-full scale-150 transition-all duration-500 ${sidebarVariant === 'tactical' ? 'bg-blue-600/40' : 'bg-blue-400/20'}`} />
+        <div className={`p-8 flex flex-col items-center gap-6 border-b ${theme === 'brutalist' ? 'border-white/20' : 'border-slate-200'}`}>
+          <div className="relative">
+            {/* Logo Glow */}
+            <div className="absolute inset-0 bg-blue-400/20 blur-2xl rounded-full scale-150" />
             <img 
               src="https://raw.githubusercontent.com/BEYTYC/images/refs/heads/main/public/images/logo.png" 
               alt="ENAP Logo" 
-              className={`${isSidebarOpen ? 'w-20' : 'w-9'} transition-all duration-500 relative z-10 ${sidebarVariant === 'tactical' ? 'brightness-125' : ''}`}
+              className={`${isSidebarOpen ? 'w-20' : 'w-9'} transition-all duration-300 relative z-10 ${theme === 'brutalist' ? 'invert' : ''}`}
               referrerPolicy="no-referrer"
             />
-            <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full z-20" />
           </div>
           {isSidebarOpen && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center px-4">
-              <h2 className={`font-black tracking-[0.1em] uppercase leading-tight ${sidebarVariant === 'naval' || sidebarVariant === 'tactical' ? 'text-white' : 'text-slate-800'} text-xs`}>
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-center px-4"
+            >
+              <h2 className={`font-black tracking-[0.1em] uppercase leading-tight ${theme === 'brutalist' ? 'text-2xl text-white' : 'text-xs text-slate-800'}`}>
                 Escuela Naval de Cadetes
               </h2>
-              <p className={`uppercase font-black tracking-widest mt-2 ${sidebarVariant === 'naval' ? 'text-blue-300' : sidebarVariant === 'tactical' ? 'text-blue-400' : 'text-blue-600'} text-[9px]`}>
+              <p className={`uppercase font-black tracking-widest mt-2 ${theme === 'brutalist' ? 'text-naval-gold text-sm' : 'text-blue-600 text-[10px]'}`}>
                 "Almirante Padilla"
               </p>
             </motion.div>
           )}
         </div>
 
-        {/* User Profile Section */}
-        {isSidebarOpen && (
-          <div className={`px-6 py-6 relative z-10 ${sidebarVariant === 'bento' ? 'bg-white rounded-3xl shadow-sm mb-2' : ''}`}>
-            <div className={`flex items-center gap-4 p-3 rounded-2xl ${sidebarVariant === 'naval' ? 'bg-white/5 border border-white/10' : sidebarVariant === 'tactical' ? 'bg-blue-900/20 border border-blue-500/20' : 'bg-slate-50 border border-slate-200'}`}>
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-black shadow-lg">
-                AP
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className={`text-[10px] font-black uppercase tracking-tighter truncate ${sidebarVariant === 'naval' || sidebarVariant === 'tactical' ? 'text-white' : 'text-slate-800'}`}>Alm. Padilla</p>
-                <div className="flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                  <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Comandante</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Navigation */}
-        <nav className={`flex-1 py-4 px-4 space-y-2 relative z-10 ${sidebarVariant === 'bento' ? 'bg-white rounded-3xl shadow-sm mb-2 overflow-y-auto' : ''}`}>
+        <nav className="flex-1 py-8 px-4 space-y-3">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 group relative ${
+              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 group ${
                 activeTab === tab.id 
-                  ? sidebarVariant === 'naval' ? 'bg-blue-600 text-white shadow-xl shadow-blue-900/50' :
-                    sidebarVariant === 'tactical' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.2)]' :
-                    sidebarVariant === 'minimal' ? 'bg-slate-900 text-white' :
-                    'bg-blue-600 text-white shadow-lg shadow-blue-200' 
-                  : sidebarVariant === 'naval' ? 'hover:bg-white/5 text-white/60 hover:text-white' :
-                    sidebarVariant === 'tactical' ? 'hover:bg-white/5 text-white/40 hover:text-blue-400' :
-                    'hover:bg-blue-50 text-slate-500 hover:text-blue-600'
+                  ? theme === 'brutalist' ? 'bg-naval-gold text-black' : 'bg-blue-600 text-white shadow-lg shadow-blue-200' 
+                  : 'hover:bg-blue-50 text-slate-500 hover:text-blue-600'
               }`}
             >
-              <tab.icon className={`w-5 h-5 shrink-0 transition-transform duration-300 group-hover:scale-110 ${activeTab === tab.id ? 'text-white' : ''}`} />
+              <tab.icon className={`w-6 h-6 shrink-0 ${activeTab === tab.id ? 'text-white' : 'group-hover:text-blue-600'}`} />
               {isSidebarOpen && (
-                <motion.span initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="font-black text-[10px] uppercase tracking-[0.15em]">
+                <motion.span 
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="font-black text-xs uppercase tracking-widest"
+                >
                   {tab.label}
                 </motion.span>
               )}
-              {activeTab === tab.id && sidebarVariant === 'minimal' && (
-                <div className="absolute right-4 w-1.5 h-1.5 rounded-full bg-white" />
-              )}
             </button>
           ))}
-
-          {/* Quick Actions Section */}
-          {isSidebarOpen && (
-            <div className="pt-8 pb-4">
-              <p className={`px-4 text-[8px] font-black uppercase tracking-[0.3em] mb-4 ${sidebarVariant === 'naval' || sidebarVariant === 'tactical' ? 'text-white/30' : 'text-slate-400'}`}>Accesos Rápidos</p>
-              <div className="space-y-1">
-                {[
-                  { icon: FileText, label: 'Reportes' },
-                  { icon: Bell, label: 'Alertas', badge: '2' },
-                  { icon: Settings, label: 'Ajustes' }
-                ].map((item, idx) => (
-                  <button key={idx} className={`w-full flex items-center gap-4 p-3 rounded-xl transition-all text-[9px] font-bold uppercase tracking-widest ${sidebarVariant === 'naval' || sidebarVariant === 'tactical' ? 'text-white/40 hover:text-white hover:bg-white/5' : 'text-slate-400 hover:text-blue-600 hover:bg-blue-50'}`}>
-                    <item.icon className="w-4 h-4" />
-                    {item.label}
-                    {item.badge && <span className="ml-auto bg-blue-500 text-white text-[8px] px-1.5 py-0.5 rounded-full">{item.badge}</span>}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </nav>
 
-        {/* Footer Info */}
-        <div className={`p-6 relative z-10 ${sidebarVariant === 'bento' ? 'bg-white rounded-3xl shadow-sm' : 'border-t'} ${sidebarVariant === 'naval' ? 'border-white/10' : 'border-slate-200'}`}>
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex flex-col">
-              <p className={`text-[8px] font-black uppercase tracking-widest ${sidebarVariant === 'naval' || sidebarVariant === 'tactical' ? 'text-white/40' : 'text-slate-400'}`}>Versión</p>
-              <p className={`text-[9px] font-black ${sidebarVariant === 'naval' || sidebarVariant === 'tactical' ? 'text-white' : 'text-slate-800'}`}>v4.2.0-Tactical</p>
-            </div>
-            <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className={`p-2 rounded-xl transition-all ${sidebarVariant === 'naval' || sidebarVariant === 'tactical' ? 'bg-white/5 text-white/40 hover:text-white' : 'bg-slate-50 text-slate-400 hover:text-blue-600 border border-slate-200'}`}>
-              {isSidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
-          {isSidebarOpen && (
-            <div className={`p-3 rounded-xl text-center ${sidebarVariant === 'naval' ? 'bg-blue-900/40' : sidebarVariant === 'tactical' ? 'bg-blue-500/10 border border-blue-500/20' : 'bg-slate-100'}`}>
-              <p className={`text-[8px] font-black uppercase tracking-widest ${sidebarVariant === 'naval' || sidebarVariant === 'tactical' ? 'text-blue-400' : 'text-slate-500'}`}>Estado del Sistema</p>
-              <p className={`text-[9px] font-black mt-1 ${sidebarVariant === 'naval' || sidebarVariant === 'tactical' ? 'text-white' : 'text-slate-800'}`}>Operativo 100%</p>
-            </div>
-          )}
+        <div className={`p-6 border-t ${theme === 'brutalist' ? 'border-white/20' : 'border-slate-200'}`}>
+          <button 
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            className="w-full flex items-center justify-center p-3 hover:bg-blue-50 rounded-xl transition-all border border-slate-200 text-slate-400 hover:text-blue-600"
+          >
+            {isSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </motion.aside>
 
@@ -250,7 +159,7 @@ export default function App() {
           <img 
             src="https://raw.githubusercontent.com/BEYTYC/images/refs/heads/main/public/images/logo.png" 
             alt="Watermark" 
-            className="w-[70%] max-w-none"
+            className="w-[120%] max-w-none transform rotate-12"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -266,8 +175,6 @@ export default function App() {
                 <p className="text-slate-500 text-[7px] font-black uppercase tracking-[0.3em]">Inteligencia Institucional</p>
               </div>
             </div>
-
-            {/* Theme Selector Removed */}
           </div>
           <div className="flex items-center gap-8">
             <div className="text-right hidden lg:block">
@@ -381,14 +288,14 @@ function GeneralTab({ theme }: { theme: string, key?: string }) {
         <div className="glass-card p-4 rounded-[1.5rem]">
           <div className="flex justify-between items-center mb-4">
             <div>
-              <h3 className={`text-xl font-bold italic ${theme === 'brutalist' ? 'font-black uppercase' : ''} ${theme === 'mission' ? 'text-white' : 'text-naval-blue'}`}>Escalafonados Vs Graduados</h3>
+              <h3 className={`text-xl font-bold italic ${theme === 'brutalist' ? 'font-black uppercase' : ''} ${theme === 'mission' ? 'text-white' : 'text-naval-blue'}`}>Promociones vs Graduados</h3>
               <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest mt-0.5">Eficiencia por Programa</p>
             </div>
           </div>
           <div className="h-[220px]">
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 5, right: 5, bottom: 5, left: 5 }}>
-                <XAxis type="number" dataKey="promociones" name="Escalafonados" unit=" e" axisLine={false} tickLine={false} tick={{fontSize: 7, fontWeight: 'medium', fill: chartColors.text}} />
+                <XAxis type="number" dataKey="promociones" name="Promociones" unit=" p" axisLine={false} tickLine={false} tick={{fontSize: 7, fontWeight: 'medium', fill: chartColors.text}} />
                 <YAxis type="number" dataKey="graduados" name="Graduados" unit=" g" axisLine={false} tickLine={false} tick={{fontSize: 7, fontWeight: 'medium', fill: chartColors.text}} />
                 <ZAxis type="number" range={[30, 200]} />
                 <Tooltip cursor={{ strokeDasharray: '3 3' }} contentStyle={{ backgroundColor: theme === 'mission' ? '#0f172a' : '#fff', borderRadius: '8px', border: 'none', fontSize: '9px' }} />
@@ -421,7 +328,7 @@ function GeneralTab({ theme }: { theme: string, key?: string }) {
                 <th className="px-10 py-3">Programa Académico</th>
                 <th className="px-10 py-3">Código SNIES</th>
                 <th className="px-10 py-3">Reconocimiento</th>
-                <th className="px-10 py-3 text-right">Escalafonados</th>
+                <th className="px-10 py-3 text-right">Promociones</th>
                 <th className="px-10 py-3 text-right">Total Graduados</th>
               </tr>
             </thead>
