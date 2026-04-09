@@ -1,0 +1,5 @@
+{
+  "name": "Dashboard Estadístico ENAP",
+  "description": "Dashboard interactivo para el boletín estadístico de la Escuela Naval de Cadetes Almirante Padilla, cubriendo generalidades, estudiantes y docentes.",
+  "requestFramePermissions": []
+}
